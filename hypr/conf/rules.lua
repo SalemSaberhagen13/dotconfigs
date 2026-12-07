@@ -25,6 +25,14 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    match = { class = "zed.launcher" },
+    float = true,
+    center = true,
+    animation = "popin",
+    size = "480 390",
+})
+
+hl.window_rule({
     match = { class = "discord" },
     workspace = "9",
     opacity = "1.0 1.0 override"
