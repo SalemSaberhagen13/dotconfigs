@@ -17,6 +17,7 @@ local ai_app = "firefox --new-window https://perplexity.ai"
 local ranger = "kitty -e zsh -c \"ranger; zsh\""
 local launcher = BINFOLDER .. "/bemenu.sh"
 local clipboard = BINFOLDER .. "/clipboard.sh"
+local zed_launcher = BINFOLDER .. "/zed-launcher/.venv/bin/zed-launch"
 
 
 ----------------------------------
@@ -28,7 +29,7 @@ local clipboard = BINFOLDER .. "/clipboard.sh"
 -----------------------------
 hl.bind("SUPER + Q", hl.dsp.exec_cmd(TERMINAL))
 hl.bind("SUPER + W", hl.dsp.exec_cmd(BROWSER1))
-hl.bind("SUPER + C", hl.dsp.exec_cmd(ide1 .. " -n"))                    -- New zeditor window
+hl.bind("SUPER + C", hl.dsp.exec_cmd(zed_launcher))                     -- Open zed-launcher popup
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("[workspace 2] " .. ide2)) -- Pycharm
 hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd(ide1 .. " ~/.config"))       -- Open dotfiles
 hl.bind("SUPER + D", hl.dsp.exec_cmd(F_MANAGER1))                       -- Open file manager
