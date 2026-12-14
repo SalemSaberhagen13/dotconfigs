@@ -1,0 +1,115 @@
+{
+  "layer": "top", // Waybar at top layer
+  "position": "top", // Waybar position (top|bottom|left|right)
+  "height": 50, // Waybar height
+  // "spacing": 4,
+  // "width": 120, // Waybar width
+  // Choose the order of the modules
+  "modules-left": ["hyprland/workspaces", "hyprland/window", "hyprland/submap"],
+  "modules-center": ["idle_inhibitor", "clock"],
+  "modules-right": [
+    "custom/media",
+    "pulseaudio",
+    "tray",
+    "network",
+    "cpu",
+    "memory",
+    "temperature",
+  ],
+  // Modules configuration
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "disable-markup": false,
+    "all-outputs": true,
+    "format": "  {icon}  ",
+    //"format":"{icon}",
+    "format-icons": {
+      "1": " ",
+      "2": " ",
+      "3": " 3  ",
+      "4": " 4  ",
+      "5": " 5  ",
+      "7": " ",
+      "8": " ",
+      "9": " ",
+      "10": " ",
+      //"focused": ""
+      //"default": ""
+    },
+  },
+  "hyprland/submap": {
+    "format": "<span style=\"italic\">{}</span>",
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": "",
+    },
+  },
+  "tray": {
+    "icon-size": 21,
+    "spacing": 10,
+  },
+  "clock": {
+    "tooltip-format": "{:%d-%m-%Y | %H:%M}",
+    "format-alt": "{:%d-%m-%Y}",
+    "timezone": "Europe/Rome",
+  },
+  "cpu": {
+    "format": "{usage}% ",
+  },
+  "memory": {
+    "format": "{}% ",
+  },
+  "temperature": {
+    "thermal-zone": 2,
+    "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+    "critical-threshold": 80,
+    "format-critical": "{temperatureC}°C ",
+    "format": "{temperatureC}°C ",
+  },
+  "network": {
+    // "interface": "wlp2s0", // (Optional) To force the use of this interface
+    "format-wifi": "{essid} ({signalStrength}%) ",
+    "format-ethernet": "{ipaddr}/{cidr} ",
+    "tooltip-format": "{ifname} via {gwaddr} ",
+    "format-linked": "{ifname} (No IP) ",
+    "format-disconnected": "Disconnected ⚠",
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+    "interval": 7,
+  },
+  "pulseaudio": {
+    "format": "{volume}% {icon} {format_source}",
+    "format-bluetooth": "{volume}% {icon} {format_source}",
+    "format-bluetooth-muted": " {icon} {format_source}",
+    "format-muted": " {format_source}",
+    "format-source": "{volume}% ",
+    "format-source-muted": "",
+    "format-icons": {
+      "headphone": " ",
+      "hands-free": " ",
+      "headset": " ",
+      "phone": "",
+      "portable": "",
+      "car": "",
+      "default": ["", " ", " "],
+    },
+    "on-click": "pavucontrol",
+    "on-scroll": "focus-only",
+  },
+  "custom/media": {
+    "format": "{icon} {}",
+    "return-type": "json",
+    "max-length": 42,
+    "format-icons": {
+      "spotify": "",
+      "firefox": "",
+      "chromium": "",
+      "default": "",
+    },
+    "escape": true,
+    "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null", // Script in resources folder
+    // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+  },
+}
