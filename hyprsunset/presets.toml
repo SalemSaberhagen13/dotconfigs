@@ -1,0 +1,27 @@
+# Hyprsunset preset & dawn/dusk schedule configuration
+# Loaded by ~/.local/bin/hyprsunset/hyprsunset_ctl.py
+
+[schedule]
+dawn = ["07:00", "07:45"]
+dusk = ["18:00", "21:30"]
+weekday_preset = "default"
+# Friday >= 08:00, Saturday, and Sunday < 08:00 automatically select weekend_preset:
+weekend_preset = "movie"
+
+[presets.default]
+temp_day = 5700
+temp_night = 3100
+brightness_day = 100
+brightness_night = 70
+
+[presets.movie]
+temp_day = 6400
+temp_night = 3500
+brightness_day = 100
+brightness_night = 90
+
+[presets.xtreme]
+temp_day = 5700
+temp_night = 2100
+brightness_day = 100
+brightness_night = 60
