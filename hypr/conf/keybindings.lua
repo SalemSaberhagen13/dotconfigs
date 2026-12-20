@@ -48,10 +48,21 @@ hl.bind("ALT + V", hl.dsp.exec_cmd(clipboard))                                  
 hl.bind("SUPER + S", hl.dsp.exec_cmd(screenshot_area))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(screenshot))                                -- Screenshot all screen/s
 hl.bind("SUPER + A", hl.dsp.exec_cmd(switch_audio))                                      -- Switch audio output device
-hl.bind("SUPER + ALT + G", hl.dsp.exec_cmd(GAMMASTEP))                                   -- Bluelight sucks bad
-hl.bind("SUPER + ALT + M", hl.dsp.exec_cmd(GAMMASTEP .. " movie"))
-hl.bind("SUPER + ALT + X", hl.dsp.exec_cmd(GAMMASTEP .. " xtreme"))
-hl.bind("SUPER + ALT + D", hl.dsp.exec_cmd("killall -9 gammastep"))
+-- Screen Filter / Brightness & Color Temperature (hyprsunset live IPC; GAMMASTEP preserved in hyprland.lua)
+hl.bind("SUPER + ALT + G", hl.dsp.exec_cmd(HYPRSUNSET))                                  -- Default preset
+hl.bind("SUPER + ALT + M", hl.dsp.exec_cmd(HYPRSUNSET .. " movie"))                      -- Movie preset
+hl.bind("SUPER + ALT + X", hl.dsp.exec_cmd(HYPRSUNSET .. " xtreme"))                     -- Xtreme preset
+hl.bind("SUPER + ALT + D", hl.dsp.exec_cmd(HYPRSUNSET .. " toggle"))                     -- Toggle filter off/on
+hl.bind("SUPER + ALT + up",    hl.dsp.exec_cmd(HYPRSUNSET .. " bright up 5"),    { repeating = true })
+hl.bind("SUPER + ALT + down",  hl.dsp.exec_cmd(HYPRSUNSET .. " bright down 5"),  { repeating = true })
+hl.bind("SUPER + ALT + k",     hl.dsp.exec_cmd(HYPRSUNSET .. " bright up 5"),    { repeating = true })
+hl.bind("SUPER + ALT + j",     hl.dsp.exec_cmd(HYPRSUNSET .. " bright down 5"),  { repeating = true })
+hl.bind("SUPER + ALT + right", hl.dsp.exec_cmd(HYPRSUNSET .. " temp up 200"),    { repeating = true })
+hl.bind("SUPER + ALT + left",  hl.dsp.exec_cmd(HYPRSUNSET .. " temp down 200"),  { repeating = true })
+hl.bind("SUPER + ALT + l",     hl.dsp.exec_cmd(HYPRSUNSET .. " temp up 200"),    { repeating = true })
+hl.bind("SUPER + ALT + h",     hl.dsp.exec_cmd(HYPRSUNSET .. " temp down 200"),  { repeating = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(HYPRSUNSET .. " bright up 5"),   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(HYPRSUNSET .. " bright down 5"), { locked = true, repeating = true })
 hl.bind("SUPER + O", hl.dsp.exec_cmd("okular"))
 hl.bind("SUPER + X", hl.dsp.exec_cmd("xournalpp"))
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("[workspace 9] spotify"))

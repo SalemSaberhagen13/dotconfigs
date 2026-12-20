@@ -13,7 +13,8 @@ BROWSER1 = "firefox"
 BROWSER2 = "chromium"
 F_MANAGER1 = "nautilus"
 F_MANAGER2 = "thunar"
-GAMMASTEP = BINFOLDER .. "/gammastep/gammastep_manager.sh"
+GAMMASTEP = BINFOLDER .. "/gammastep/gammastep_ctl.py"
+HYPRSUNSET = BINFOLDER .. "/hyprsunset/hyprsunset_ctl.py"
 WAYBAR = BINFOLDER .. "/launch_waybar.sh"
 
 require("conf.conf")
