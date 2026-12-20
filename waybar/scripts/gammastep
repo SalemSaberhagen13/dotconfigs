@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Delegates to the unified Python gammastep controller in ~/.local/bin/gammastep/
+exec "$HOME/.local/bin/gammastep/gammastep_ctl.py" "$@"

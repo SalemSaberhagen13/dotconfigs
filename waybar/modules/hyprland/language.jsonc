@@ -1,0 +1,11 @@
+{
+	"hyprland/language": {
+		"format": "󰌌 {}",
+		"format-en": "ENG",
+		"format-it": "IT",
+		"min-length": 7,
+		"max-length": 7,
+		"on-click": "hyprctl switchxkblayout sino-wealth-usb-keyboard next",
+		"tooltip-format": "Keyboard Layout (Click to switch)"
+	}
+}

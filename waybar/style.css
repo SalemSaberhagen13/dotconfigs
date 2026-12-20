@@ -1,191 +1,278 @@
-/* -- Global rules -- */
+@import "themes/catppuccin-mocha.css";
+
 * {
-  border: none;
-  font-family: "JetbrainsMono Nerd Font";
-  font-size: 15px;
-  min-height: 8px;
+	font-family: "JetBrainsMono Nerd Font", monospace;
+	font-size: 13px;
+	font-weight: 500;
+	color: @m_fg;
 }
 
-window#waybar {
-  background: rgba(34, 36, 54, 0.6);
+#waybar {
+	background-color: @m_shadow;
+}
+#waybar > box {
+	margin: 3px;
+	background-color: @m_bg_0;
 }
 
-window#waybar.hidden {
-  opacity: 0.2;
+.module {
+	margin-bottom: -1px; /* Vertically align modules */
 }
 
-/* - Genera rules for visible modules -- */
-#custom-archicon,
-#clock,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#idle_inhibitor,
-#pulseaudio,
-#pulseaudio_slider,
-#network,
-#tray,
-#language {
-  color: #161320;
-  margin-top: 6px;
-  margin-bottom: 6px;
-  padding-left: 10px;
-  padding-right: 10px;
-  transition: none;
+.modules-center {
+	padding-left: 14px; /* Center center modules */
 }
 
-/* Separation to the left */
-#custom-archicon,
-#cpu,
-#idle_inhibitor {
-  margin-left: 5px;
-  border-top-left-radius: 10px;
-  border-bottom-left-radius: 10px;
+button {
+	border: none;
+	border-radius: 16px;
+	padding: 0 10px;
+	min-width: 16px;
+	min-height: 24px;
+}
+button:hover {
+	background-color: @m_bg_alt;
+	background-image: none;
+	color: @m_fg_alt;
 }
 
-/* Separation to the rigth */
-#clock,
-#temperature,
-#language {
-  margin-right: 5px;
-  border-top-right-radius: 10px;
-  border-bottom-right-radius: 10px;
+tooltip {
+	border: 2px solid @m_border;
+	border-radius: 0;
+	background-color: @m_bg_0;
+}
+tooltip box {
+	margin: -4px;
+	padding: 0 6px;
 }
 
-#clock {
-  margin-right: 5px;
-  border-top-right-radius: 10px;
-  border-bottom-right-radius: 10px;
-  margin-left: 5px;
-  border-top-left-radius: 10px;
-  border-bottom-left-radius: 10px;
-  font-size: 15px;
+menu {
+	border: 2px solid @m_border;
+	border-radius: 0;
+	background-color: @m_bg_0;
+}
+menu menuitem {
+	margin: 0 2px;
+}
+menu menuitem:hover {
+	background-color: @m_bg_alt;
+}
+menu separator {
+	margin: 0 2px;
+	background-color: @m_bg_alt;
 }
 
-/* -- Specific styles -- */
+/* Left modules */
 
-/* Modules left */
-#custom-archicon {
-  font-size: 25px;
-  color: #F0E166;
-  /*background: #161320;*/
-  background: #787678;
-  padding-right: 8px;
+#custom-user {
+	padding: 0 16px;
+}
+box:hover > #custom-user, /* https://github.com/Alexays/Waybar/issues/5459 */
+#custom-user:hover {
+	color: @m_fg_alt;
 }
 
-#clock {
-  background: #ABE9B3;
+#workspaces {
+	padding: 0 2px;
+	background-color: @m_bg_1;
+}
+#workspaces button label {
+	font-size: 15px;
+}
+#workspaces button.empty label {
+	color: @m_fg_alt;
+}
+#workspaces button.active label,
+#workspaces button.focused label {
+	color: @m_accent;
 }
 
-#cpu {
-  background: #96CDFB;
+#window {
+	margin: -1px 0; /* https://github.com/Alexays/Waybar/issues/2026 */
+	padding-left: 12px;
+}
+
+/* Center modules */
+
+#temperature {
+	background-color: @m_bg_1;
+}
+#temperature.critical {
+	color: @m_critical;
 }
 
 #memory {
-  background: #DDB6F2;
+	background-color: @m_bg_2;
+}
+#memory.warning {
+	color: @m_warning;
+}
+#memory.critical {
+	color: @m_critical;
 }
 
-#disk {
-  background: #F5C2E7;
+#cpu {
+	background-color: @m_bg_3;
+}
+#cpu.warning {
+	color: @m_warning;
+}
+#cpu.critical {
+	color: @m_critical;
 }
 
-#temperature {
-  background: #F8BD96;
-}
-
-/* Modules center */
-#workspaces {
-  background: rgba(34, 36, 54, 1);
-  border-radius: 10px;
-  margin: 6px 0px;
-  padding: 0px 6px;
-}
-
-#workspaces label {
-  font-size: 15px;
-}
-
-#workspaces button {
-  color: #cdcdcd;
-  background: transparent;
-  padding: 4px 4px;
-  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
-  margin-left: 4px
-}
-
-#workspaces button.occupied {
-  color: #A6E3A1;
-}
-
-#workspaces button.active {
-  color: #fe9f3e;
-  text-shadow: 0 0 2px #fed53e;
-}
-
-#workspaces button:hover {
-  color: #fe9f3e;
-}
-
-#workspaces button.active:hover {}
-
-/* Modules right */
-#taskbar {
-  background: transparent;
-  border-radius: 10px;
-  padding: 0px 5px;
-  margin: 6px 5px;
-}
-
-#taskbar button {
-  padding: 0px 5px;
-  margin: 0px 3px;
-  border-radius: 6px;
-  transition: background 0.3s ease;
-}
-
-#taskbar button.active {
-  background: rgba(34, 36, 54, 0.5);
-}
-
-#taskbar button:hover {
-  background: rgba(34, 36, 54, 0.5);
+#custom-distro {
+	font-size: 18.75px;
+	padding: 0 10px 0 5px;
+	background-color: @m_accent;
+	color: @m_bg_0;
 }
 
 #idle_inhibitor {
-  background: #B5E8E0;
-  padding-right: 15px;
+	background-color: @m_bg_3;
+}
+#idle_inhibitor:hover,
+#idle_inhibitor.deactivated {
+	color: @m_fg_alt;
+}
+#clock.time {
+	padding-right: 6px;
+	background-color: @m_bg_3;
 }
 
-#pulseaudio {
-  color: #1A1826;
-  background: #F5E0DC;
+#clock.date {
+	padding-left: 6px;
+	background-color: @m_bg_2;
 }
-
-#pulseaudio_slider {
-  color: #1A1826;
-  background: #E8A2AF;
-}
-
-#tray {
-  background: #f0c67e;
-  padding-right: 13px;
+#clock.date:hover {
+	color: @m_fg_alt;
 }
 
 #network {
-  background: #CBA6F7;
-  padding-right: 13px;
+	padding: 0 6px 0 4px;
+	background-color: @m_bg_1;
+}
+#network:hover {
+	color: @m_fg_alt;
+}
+#bluetooth {
+	padding: 0 4px;
+	background-color: @m_bg_1;
+}
+#bluetooth:hover {
+	color: @m_fg_alt;
+}
+#custom-update {
+	padding: 0 6px 0 1px;
+	background-color: @m_bg_1;
+}
+box:hover > #custom-update, /* https://github.com/Alexays/Waybar/issues/5459 */
+#custom-update:hover {
+	color: @m_fg_alt;
+}
+
+/* Right modules */
+
+#tray {
+	padding: 0 10px;
+}
+
+#mpris {
+	padding: 0 12px;
+}
+#mpris:hover,
+#mpris.paused {
+	color: @m_fg_alt;
+}
+
+#pulseaudio,
+#wireplumber {
+	background-color: @m_bg_1;
+}
+#pulseaudio:hover,
+#pulseaudio.output.muted,
+#pulseaudio.input.source-muted,
+#wireplumber:hover,
+#wireplumber.muted {
+	color: @m_fg_alt;
+}
+
+#custom-hyprsunset-temp,
+#custom-hyprsunset,
+#custom-gammastep-temp,
+#custom-gammastep {
+	background-color: @m_bg_2;
+}
+#custom-hyprsunset-temp,
+#custom-gammastep-temp {
+	padding-left: 4px;
+}
+#custom-hyprsunset,
+#custom-gammastep {
+	padding-right: 2px;
+}
+#custom-hyprsunset-temp.hot,
+#custom-gammastep-temp.hot {
+	color: @m_warning;
+}
+#custom-hyprsunset-temp:hover,
+#custom-hyprsunset-temp.off,
+#custom-hyprsunset:hover,
+#custom-hyprsunset.off,
+#custom-gammastep-temp:hover,
+#custom-gammastep-temp.off,
+#custom-gammastep:hover,
+#custom-gammastep.off {
+	color: @m_fg_alt;
 }
 
 #language {
-  background: #A6E3A1;
-  padding-right: 15px;
+	background-color: @m_bg_3;
+}
+#language:hover {
+	color: @m_fg_alt;
 }
 
-/* === Optional animation === */
-@keyframes blink {
-  to {
-    background-color: #BF616A;
-    color: #B5E8E0;
-  }
+#custom-power {
+	font-size: 16px;
+	border-radius: 16px;
+	padding: 0 19px 0 16px;
+	color: @m_accent;
+}
+box:hover > #custom-power, /* https://github.com/Alexays/Waybar/issues/5459 */
+#custom-power:hover {
+	background-color: @m_bg_alt;
+}
+
+/* Dividers */
+
+#custom-left,
+#custom-right,
+#custom-left_inverse,
+#custom-right_inverse {
+	font-size: 19.5px;
+}
+
+#custom-left.accent,
+#custom-right.accent {
+	color: @m_accent;
+}
+#custom-left.bg_1,
+#custom-right.bg_1 {
+	color: @m_bg_1;
+}
+#custom-left.bg_2,
+#custom-right.bg_2 {
+	background-color: @m_bg_1;
+	color: @m_bg_2;
+}
+#custom-left.bg_3,
+#custom-right.bg_3 {
+	background-color: @m_bg_2;
+	color: @m_bg_3;
+}
+
+#custom-left_inverse.bg_3,
+#custom-right_inverse.bg_3 {
+	color: @m_bg_3;
 }

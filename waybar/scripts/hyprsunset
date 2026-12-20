@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Delegates to the unified live-IPC hyprsunset controller in ~/.local/bin/hyprsunset/
+exec "$HOME/.local/bin/hyprsunset/hyprsunset_ctl.py" "$@"

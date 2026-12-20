@@ -1,0 +1,27 @@
+{
+	"custom/hyprsunset-temp": {
+		"exec": "~/.config/waybar/scripts/hyprsunset status temp",
+		"return-type": "json",
+		"interval": 15,
+		"signal": 2,
+		"min-length": 8,
+		"max-length": 8,
+		"on-click": "~/.config/waybar/scripts/hyprsunset temp reset",
+		"on-click-right": "~/.config/waybar/scripts/hyprsunset cycle",
+		"on-scroll-up": "~/.config/waybar/scripts/hyprsunset temp up 200",
+		"on-scroll-down": "~/.config/waybar/scripts/hyprsunset temp down 200"
+	},
+
+	"custom/hyprsunset": {
+		"exec": "~/.config/waybar/scripts/hyprsunset status brightness",
+		"return-type": "json",
+		"interval": 15,
+		"signal": 2,
+		"min-length": 8,
+		"max-length": 8,
+		"on-click": "~/.config/waybar/scripts/hyprsunset toggle",
+		"on-click-right": "~/.config/waybar/scripts/hyprsunset cycle",
+		"on-scroll-up": "~/.config/waybar/scripts/hyprsunset bright up 5",
+		"on-scroll-down": "~/.config/waybar/scripts/hyprsunset bright down 5"
+	}
+}

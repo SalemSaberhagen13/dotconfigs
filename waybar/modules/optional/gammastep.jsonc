@@ -1,0 +1,27 @@
+{
+	"custom/gammastep-temp": {
+		"exec": "~/.config/waybar/scripts/gammastep status temp",
+		"return-type": "json",
+		"interval": 15,
+		"signal": 2,
+		"min-length": 8,
+		"max-length": 8,
+		"on-click": "~/.config/waybar/scripts/gammastep temp reset",
+		"on-click-right": "~/.config/waybar/scripts/gammastep cycle",
+		"on-scroll-up": "~/.config/waybar/scripts/gammastep temp up 200",
+		"on-scroll-down": "~/.config/waybar/scripts/gammastep temp down 200"
+	},
+
+	"custom/gammastep": {
+		"exec": "~/.config/waybar/scripts/gammastep status brightness",
+		"return-type": "json",
+		"interval": 15,
+		"signal": 2,
+		"min-length": 8,
+		"max-length": 8,
+		"on-click": "~/.config/waybar/scripts/gammastep toggle",
+		"on-click-right": "~/.config/waybar/scripts/gammastep cycle",
+		"on-scroll-up": "~/.config/waybar/scripts/gammastep bright up 5",
+		"on-scroll-down": "~/.config/waybar/scripts/gammastep bright down 5"
+	}
+}
