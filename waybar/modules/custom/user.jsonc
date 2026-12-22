@@ -1,6 +1,8 @@
 {
 	"custom/user": {
-		"format": "󰌽",
-		"tooltip-format": "No command set"
+		"format": "",
+		"tooltip-format": "L: bemenu\nR: clipboard history",
+		"on-click": "~/.local/bin/bemenu.sh",
+		"on-click-right": "~/.local/bin/clipboard.sh"
 	}
 }
