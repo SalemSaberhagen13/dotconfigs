@@ -17,6 +17,7 @@ local autostart = {
     "awww-daemon -f xrgb",
     WAYBAR,
     "mako",
+    "hypridle",
     "blueman-applet",
     "nm-applet --indicator",
     "wl-paste -t text --watch clipman store",

@@ -41,7 +41,7 @@ hl.bind("SUPER + D", hl.dsp.exec_cmd(F_MANAGER1))                       -- Open 
 hl.bind("SUPER + SHIFT + M", hl.dsp.exit())
 hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("wlogout --protocol layer-shell"))
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd(WAYBAR))
-hl.bind("SUPER + SHIFT + X", hl.dsp.exec_cmd("swaylock"))                                -- Lock screen
+hl.bind("SUPER + SHIFT + X", hl.dsp.exec_cmd("loginctl lock-session"))                   -- Lock screen
 hl.bind("SUPER + I", hl.dsp.exec_cmd("hyprctl switchxkblayout " .. KEYBOARD .. " next")) -- Change keyboard layout
 hl.bind("ALT + SPACE", hl.dsp.exec_cmd(launcher))                                        -- Run bemenu app laucher
 hl.bind("ALT + V", hl.dsp.exec_cmd(clipboard))                                           -- Run clipman with bemenu as tool
